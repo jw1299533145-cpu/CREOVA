@@ -1,0 +1,13 @@
+workflows:
+  android:
+    name: CREOVA Android
+    environment:
+      flutter: stable
+    scripts:
+      - flutter create --platforms=android --org com.creova .
+      - flutter pub get
+      - flutter analyze --no-fatal-infos
+      - flutter test
+      - flutter build apk --debug
+    artifacts:
+      - build/**/outputs/flutter-apk/*.apk
